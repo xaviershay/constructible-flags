@@ -50,7 +50,7 @@ france = mkCountryFlag
     design = do
         blueColor  <- reference "Blue"  designGuidelines (sRGB24 0 0 145)
         whiteColor <- reference "White" designGuidelines (sRGB24 255 255 255)
-        redColor   <- reference "Red"   designGuidelines (sRGB24 255 0 14)
+        redColor   <- reference "Red"   designGuidelines (sRGB24 225 0 14)
         _ <- editorial "2:3 proportion" references ()
         pure $ proc (a, b) -> do
             c <- naturalMult 2 -< (a, b)
