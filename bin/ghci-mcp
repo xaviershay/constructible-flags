@@ -132,7 +132,7 @@ server.define_tool(
       }
     }
   }
-) do |args, server_context:|
+) do |server_context:, **args|
   begin
     pattern = args[:pattern].to_s.strip
 
@@ -165,7 +165,7 @@ server.define_tool(
   description: "Reload the exe GHCi session then run main. " \
                "Returns compiler output and program output, or just compiler " \
                "errors if reload failed."
-) do |_args, server_context:|
+) do |server_context:, **_args|
   begin
     reload_output = exe_ghci.run(":reload")
 
@@ -189,7 +189,7 @@ server.define_tool(
   name: "ghci_quick_build",
   description: "Reload the test GHCi session and report any compile errors. " \
                "Does not run any tests. Use for fast feedback after edits."
-) do |_args, server_context:|
+) do |server_context:, **_args|
   begin
     output = test_ghci.run(":reload")
     tool_response(output)
